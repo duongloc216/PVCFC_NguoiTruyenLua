@@ -166,6 +166,17 @@ button.is-on{border-color:rgba(104,215,204,.5);color:#CFFFF8;box-shadow:0 0 0 1p
   .profileCopy{padding:11vh 7vw 0}
   .bigTitle,.closingTitle{font-size:clamp(52px,10vw,98px)}
 }
+
+/* Opening sub-title layout */
+.openingSub{max-width:none;margin-top:clamp(14px,2.2vh,26px)}
+.openingSub .osLine{display:flex;align-items:center;flex-wrap:wrap;gap:.45em}
+.openingSub b{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.openingSub .osMain{font-size:clamp(20px,1.9vw,36px);font-weight:700;color:#F4F8FF;letter-spacing:.14em;text-transform:uppercase}
+.openingSub .osMain b{font-size:1.25em;letter-spacing:0;background:linear-gradient(95deg,#FFFDF7 0%,#F5E4B6 40%,#E0BE6F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.openingSub .osSub{margin-top:.55em;font-size:clamp(16px,1.35vw,26px);font-weight:500;color:#C9D6E4;letter-spacing:.06em;gap:.9em}
+.openingSub .osSub b{color:#68D7CC;font-size:1.15em}
+.openingSub .osDot{display:inline-block;width:.42em;height:.42em;background:linear-gradient(135deg,#68D7CC,#009D48);transform:rotate(45deg);border-radius:1px;box-shadow:0 0 10px rgba(104,215,204,.7)}
+@media(max-width:600px){.openingSub .osMain{font-size:18px;letter-spacing:.1em}.openingSub .osSub{font-size:15px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
 <style id="unified-cinematic">
@@ -741,7 +752,7 @@ function wall(){
   }).join("")}</div>`;
 }
 setInterval(()=>{const w=document.querySelector(".active .wall");if(!w||w.closest(".intro"))return;const t=[...w.children].filter(x=>!x.classList.contains("on"));const f=t[Math.floor(Math.random()*t.length)];if(f){f.classList.add("on");setTimeout(()=>f.classList.remove("on"),4550)}},650);
-function build(){const S=[`<section class="scene opening" data-label="MỞ ĐẦU"><canvas class="logoFlow" aria-hidden="true"></canvas><div class="openingCopy"><div class="anniv reveal r1"><img src="${ANNIV}" alt="Logo 15 năm PVCFC - Chung một niềm tin, vươn mình phát triển"></div><div class="bigTitle reveal r2"><span class="grad">VINH DANH</span><br><span class="outline">NGƯỜI TRUYỀN LỬA</span></div><div class="heroTag reveal r2">${SLOGAN.toUpperCase()}</div><div class="openingSub reveal r3">03 vinh danh - 07 tiêu biểu - 10 quản lý</div></div>${wall()}</section>`];
+function build(){const S=[`<section class="scene opening" data-label="MỞ ĐẦU"><canvas class="logoFlow" aria-hidden="true"></canvas><div class="openingCopy"><div class="anniv reveal r1"><img src="${ANNIV}" alt="Logo 15 năm PVCFC - Chung một niềm tin, vươn mình phát triển"></div><div class="bigTitle reveal r2"><span class="grad">VINH DANH</span><br><span class="outline">NGƯỜI TRUYỀN LỬA</span></div><div class="heroTag reveal r2">${SLOGAN.toUpperCase()}</div><div class="openingSub reveal r3"><div class="osLine osMain"><b>10</b> đề cử vinh danh</div><div class="osLine osSub"><span><b>02</b> vinh danh</span><i class="osDot" aria-hidden="true"></i><span><b>08</b> tiêu biểu</span></div></div></div>${wall()}</section>`];
 S.push(mosaic());
 const honored = people.filter(person=>person.tier==="vd");
 const honoredOrder = ["QL28","QL16","QL30"];
@@ -750,7 +761,6 @@ orderedHonorees.push(...honored.filter(person=>!honoredOrder.includes(person.id)
 if(orderedHonorees.length)S.push(profileGroup(0,orderedHonorees));
 const featured = people.filter(person=>person.tier==="tb");
 if(featured.length)S.push(featuredScene(featured));
-S.push(`<section class="scene closing" data-label="KẾT THÚC"><div class="closingCopy">${logo()}<div class="eyebrow reveal r1">LỄ VINH DANH</div><div class="closingTitle reveal r2"><span class="grad">CẢM ƠN</span><br><span class="outline">NHỮNG NGƯỜI ĐỒNG HÀNH</span></div><div class="stats reveal r3"><div class="stat"><b>${pad(honored.length)}</b><span>Vinh danh</span></div><div class="stat"><b>${pad(featured.length)}</b><span>Tiêu biểu</span></div><div class="stat"><b>${pad(people.length)}</b><span>Quản lý</span></div></div><div class="wordline reveal r4">${SLOGAN}</div></div></section>`);
 $("stage").innerHTML=S.join("");scenes=[...document.querySelectorAll(".scene")]}
 let spotT=0,spotI=0;
 function startSpot(sc){
